@@ -65,7 +65,7 @@ button.ligne:active,.kpi button:active{background:var(--neutre)}
 .btn{display:block;width:100%;min-height:50px;padding:0 16px;border:1px solid var(--trait);border-radius:14px;background:var(--carte);font-weight:600;margin-bottom:10px}
 label.btn{position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer}label.btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer}label.btn:focus-within{outline:2px solid var(--vert);outline-offset:2px}
 .btn.fort{background:var(--plein);border-color:var(--plein);color:#fff}.btn.mal{color:var(--rouge)}.btn:disabled{opacity:.5}
-.porte{display:grid;align-content:center;min-height:calc(100dvh - 120px);gap:14px;text-align:center}.porte .logo{justify-self:center;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:var(--plein);color:#fff;font-weight:700;font-size:1.7rem}
+.porte{display:grid;align-content:center;min-height:calc(100dvh - 120px);gap:14px;text-align:center}.porte .logo{justify-self:center;width:88px;height:88px;border-radius:20px;overflow:hidden}.porte .logo svg{display:block}
 .porte h1{font-size:1.55rem}.porte form{display:grid;gap:10px;text-align:left;margin-top:6px}.porte .btn{margin:0}.erreur{color:var(--rouge);font-size:.94rem}
 nav{position:fixed;inset:auto 0 0;background:var(--carte);border-top:1px solid var(--trait);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto}
@@ -288,7 +288,7 @@ let essai = null;                    // fichier choisi, pas encore validé par l
 function porte(coffre, erreur = "") {
   D = null; $nav.hidden = true;
   const env = essai || coffre;
-  $app.innerHTML = `<div class="porte"><div class="logo">GL</div><h1>${env ? (essai ? "Ouvrir le nouvel export" : "Gestion locative") : "Bienvenue"}</h1>
+  $app.innerHTML = `<div class="porte"><div class="logo"><svg role="img" aria-label="Gestion locative" viewBox="24 26 464 464"><rect x="24" y="26" width="464" height="464" fill="#10271f"/><g fill="none" stroke="#dcc9a3" stroke-width="14"><path d="M128 408V236a128 128 0 0 1 256 0V408"/><path d="M172 408V236a84 84 0 0 1 168 0V408"/></g><path d="M216 408V236a40 40 0 0 1 80 0V408Z" fill="#dcc9a3"/></svg></div><h1>${env ? (essai ? "Ouvrir le nouvel export" : "Gestion locative") : "Bienvenue"}</h1>
     ${env ? `<form id="ouvrir"><label for="mdp" class="gris">Mot de passe</label><input class="cherche" id="mdp" type="password" autocomplete="current-password">
         <p class="erreur" role="alert">${esc(erreur)}</p><button class="btn fort">Ouvrir</button></form>
         ${EXEMPLE ? `<p class="gris petit">Aperçu : touchez « Ouvrir », aucun mot de passe n'est demandé.</p>` : choixFichier(essai ? "Choisir un autre fichier" : "Charger un nouvel export")}`
